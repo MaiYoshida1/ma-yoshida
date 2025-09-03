@@ -1,0 +1,22 @@
+# general
+.DS_Store
+*.log
+.env
+**/.env
+**/.env.local
+
+# node
+**/node_modules/
+**/.vite/
+**/dist/
+**/build/
+**/.cache/
+
+# php/laravel
+backend/vendor/
+backend/storage/
+backend/bootstrap/cache/
+backend/.phpunit.result.cache
+
+# misc
+db-data/

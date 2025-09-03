@@ -1,0 +1,45 @@
+services:
+  nginx:
+    image: nginx:1.27-alpine
+    ports:
+      - "127.0.0.1:8088:80"
+    volumes:
+      - ./nginx/conf.d:/etc/nginx/conf.d:ro
+      - ./backend:/var/www/html
+    depends_on:
+      - php
+      - frontend
+    restart: unless-stopped
+
+  php:
+    build:
+      context: ./php
+      dockerfile: Dockerfile
+    volumes:
+      - ./backend:/var/www/html
+    environment:
+      PHP_MEMORY_LIMIT: 512M
+    restart: unless-stopped
+
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: appdb
+      POSTGRES_USER: appuser
+      POSTGRES_PASSWORD: apppass
+    volumes:
+      - dbdata:/var/lib/postgresql/data
+    restart: unless-stopped
+
+  frontend:
+    image: node:20-alpine
+    working_dir: /usr/src/app
+    command: sh -lc "npm i && npm run dev"
+    volumes:
+      - ./frontend:/usr/src/app
+    expose:
+      - "5173"
+    restart: unless-stopped
+
+volumes:
+  dbdata:
