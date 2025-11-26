@@ -1,22 +1,62 @@
-# general
+# =======================================
+# General
+# =======================================
 .DS_Store
 *.log
+
+# Environment variables (全階層)
 .env
 **/.env
+**/.env.*
 **/.env.local
 
-# node
-**/node_modules/
-**/.vite/
-**/dist/
-**/build/
-**/.cache/
 
-# php/laravel
+# =======================================
+# Node / Frontend (Vite + React)
+# =======================================
+frontend/node_modules/
+frontend/dist/
+frontend/build/
+frontend/.cache/
+frontend/.vite/
+
+# Vite dev server のローカル用
+frontend/.vite/
+frontend/.netlify/
+frontend/.parcel-cache/
+
+
+# =======================================
+# PHP / Laravel Backend
+# =======================================
+
+# Composer vendor
 backend/vendor/
-backend/storage/
-backend/bootstrap/cache/
+
+# Node modules（Laravel Mix / Vite など使う場合）
+backend/node_modules/
+
+# Laravel cache / logs / sessions (中身のみ ignore)
+backend/storage/*
+!backend/storage/.gitkeep
+!backend/storage/app/.gitkeep
+!backend/storage/framework/.gitkeep
+!backend/storage/framework/sessions/.gitkeep
+!backend/storage/framework/views/.gitkeep
+!backend/storage/framework/cache/.gitkeep
+!backend/storage/logs/.gitkeep
+
+# Bootstrap cache（中身のみ ignore）
+backend/bootstrap/cache/*
+!backend/bootstrap/cache/.gitkeep
+
+# PHPUnit cache
 backend/.phpunit.result.cache
 
-# misc
+
+# =======================================
+# Docker / DB
+# =======================================
+# Docker volume 用ローカルDBフォルダ
+dbdata/
 db-data/
