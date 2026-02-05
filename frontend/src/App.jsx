@@ -1,35 +1,25 @@
-import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from '/vite.svg'
-import './App.css'
+import { CssBaseline, Container } from "@mui/material";
+import { ThemeProvider } from "@mui/material/styles";
+import { Routes, Route, Navigate } from "react-router-dom";
+import { theme } from "./theme";
 
-function App() {
-  const [count, setCount] = useState(0)
+import SiteHeader from "./components/SiteHeader";
+import MoviesListPage from "./pages/MoviesListPage";
+import MovieDetailPage from "./pages/MovieDetailPage";
 
+export default function App() {
   return (
-    <>
-      <div>
-        <a href="https://vite.dev" target="_blank">
-          <img src={viteLogo} className="logo" alt="Vite logo" />
-        </a>
-        <a href="https://react.dev" target="_blank">
-          <img src={reactLogo} className="logo react" alt="React logo" />
-        </a>
-      </div>
-      <h1>Vite + React</h1>
-      <div className="card">
-        <button onClick={() => setCount((count) => count + 1)}>
-          count is {count}
-        </button>
-        <p>
-          Edit <code>src/App.jsx</code> and save to test HMR
-        </p>
-      </div>
-      <p className="read-the-docs">
-        Click on the Vite and React logos to learn more
-      </p>
-    </>
-  )
-}
+    <ThemeProvider theme={theme}>
+      <CssBaseline />
+      <SiteHeader />
 
-export default App
+      <Container sx={{ py: { xs: 3, sm: 5 } }}>
+        <Routes>
+          <Route path="/" element={<Navigate to="/movies" replace />} />
+          <Route path="/movies" element={<MoviesListPage />} />
+          <Route path="/movies/:id" element={<MovieDetailPage />} />
+        </Routes>
+      </Container>
+    </ThemeProvider>
+  );
+}
